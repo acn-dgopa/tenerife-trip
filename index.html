@@ -41,8 +41,8 @@ p{margin:0}
 <header class="sign">
   <div class="sign-in">
     <p class="sign-top"><span class="code">OSL · AMS · TFS</span><span>23 to 31 Dec</span></p>
-    <h1>9 days. 7 of us. You plan it.</h1>
-    <p class="sign-sub">A morning in Amsterdam, a week in Tenerife and a night at the airport. Tap what you would do each day, stamp the big ones you are in for, add your own idea and send it all to the group chat.</p>
+    <h1>9 days. 7 of us. You pick the rest.</h1>
+    <p class="sign-sub">A morning in Amsterdam, a week in Tenerife and a night at the airport. The big things are fixed and we do them together. Tap what you would do around them, add your own idea and send it all to the group chat.</p>
     <svg class="skyline" viewBox="0 0 640 90" role="img" aria-label="Amsterdam canal houses on the left, a plane crossing to the Teide volcano on the right">
       <defs><pattern id="win" width="16" height="17" patternUnits="userSpaceOnUse"><rect x="5" y="3" width="6" height="9" fill="var(--sign)"/></pattern></defs>
       <g fill="var(--sign-ink)">
@@ -109,7 +109,11 @@ h3{font-size:clamp(25px,6.6vw,34px)}
 .fr{border:1.5px solid var(--muted);border-radius:3px;padding:0 6px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font:500 13.5px/1.5 var(--mono);color:var(--muted);margin-bottom:-20px}
 .stamp{position:absolute;top:12px;right:12px;font:900 19px/1 var(--display);text-transform:uppercase;letter-spacing:.06em;color:var(--delft);border:3px solid var(--delft);border-radius:6px;padding:5px 9px 4px;transform:rotate(-7deg);visibility:hidden}
+.t-kick{line-height:1.3}
 .big{border-color:var(--ink)}
+.evening{display:flex;flex-direction:column;gap:4px;margin:0;padding-top:14px;border-top:2px dashed var(--line);font-size:16px;color:var(--muted)}
+.evening b{font:500 12.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--ink)}
+.together{position:relative;display:flex;flex-direction:column;background:var(--card);border:2px solid var(--ink);border-radius:14px}
 .big .stamp{top:8px}
 .ticket[aria-pressed="true"]{border-color:var(--delft);background:color-mix(in srgb,var(--delft) 7%,var(--card))}
 .ticket[aria-pressed="true"] .t-stub{border-top-color:var(--delft)}
@@ -120,6 +124,8 @@ h3{font-size:clamp(25px,6.6vw,34px)}
 .example h4{margin:0;font:500 13px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .example ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .example li{display:grid;grid-template-columns:56px 1fr;gap:12px}
+.example ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.example ul li{display:list-item}
 .example .t{font:500 15px/1.5 var(--mono);font-variant-numeric:tabular-nums}
 </style>
 <main>
@@ -188,21 +194,14 @@ h3{font-size:clamp(25px,6.6vw,34px)}
     </button>
   </div>
 
-  <div class="head-row">
-    <h3 id="h-food">Snacks on the way</h3>
-    <p class="rule">as many as you like</p>
-  </div>
-  <div class="tickets">
-    <button class="ticket" type="button" aria-pressed="false" data-group="food" data-value="Fries in a cone">
-      <span class="t-body"><span class="t-name">Fries in a cone</span><span class="t-text">Manneken Pis on Damrak, a few minutes from the station. Fresh fries in a paper cone and more than twenty sauces to choose from.</span></span>
-      <span class="t-stub"><span class="pr">about €5 to €7</span><span>opens 11:00</span><span>last stop before the train</span></span>
-      <span class="stamp" aria-hidden="true">Picked</span>
-    </button>
-    <button class="ticket" type="button" aria-pressed="false" data-group="food" data-value="Warm stroopwafel">
-      <span class="t-body"><span class="t-name">Warm stroopwafel</span><span class="t-text">Two thin waffles with caramel syrup in the middle, made in front of you and eaten warm while we walk.</span></span>
-      <span class="t-stub"><span class="pr">a few euros</span><span>on the way</span></span>
-      <span class="stamp" aria-hidden="true">Picked</span>
-    </button>
+  <div class="example">
+    <h4>Snacks on the way back</h4>
+    <p class="lead">Brunch is the main meal. If anyone is still hungry after it, we grab one of these on the walk back to the station. Nothing to pick now.</p>
+    <ul>
+      <li><b>Fries in a cone.</b> Manneken Pis on Damrak, a few minutes from the station, with more than twenty sauces. About €5 to €7, open from 11:00.</li>
+      <li><b>Warm stroopwafel.</b> Two thin waffles with caramel syrup in the middle, made in front of you. A few euros.</li>
+    </ul>
+    <p class="lead">At airport security, solid food in your bag is fine. Drinks and anything spreadable over 100 ml are not.</p>
   </div>
 
   <div class="example">
@@ -210,7 +209,7 @@ h3{font-size:clamp(25px,6.6vw,34px)}
     <ol>
       <li><span class="t">09:20</span><span>Brunch near the station</span></li>
       <li><span class="t">10:30</span><span>Canal boat</span></li>
-      <li><span class="t">11:40</span><span>Fries in a cone</span></li>
+      <li><span class="t">11:40</span><span>A snack, if anyone is hungry</span></li>
       <li><span class="t">12:10</span><span>Train back to the airport</span></li>
     </ol>
     <p class="lead">This is only an example. Your picks decide.</p>
@@ -244,33 +243,35 @@ h3{font-size:clamp(25px,6.6vw,34px)}
       <span class="stamp" aria-hidden="true">Picked</span>
     </button>
   </div>
+  <p class="evening"><b>Every evening</b><span>Board games and cards at the apartments, if anyone is still awake. Pack a small game or a deck of cards in your cabin bag.</span></p>
 </section>
 
 <section class="day" id="dec-24">
-  <p class="eyebrow">Christmas Eve · Puerto Colón and Fañabé</p>
+  <p class="eyebrow">Christmas Eve · Puerto Colón · the marina day</p>
   <h2>Thu 24 Dec</h2>
+  <p class="lead">Everything that leaves from the marina happens today: parasailing first, jet skis straight after, and a boat trip in the afternoon for anyone who still has energy. The two big ones are sold together as a pack, from about €98 each. If the sea is too rough, we move it all to Monday 28.</p>
   <div class="tickets">
-    <button class="ticket big" type="button" aria-pressed="false" data-group="in" data-value="Parasailing">
-      <span class="t-body"><span class="t-kick">Planned · tap if you are in</span><span class="t-name">Parasailing</span><span class="t-text">A boat from the marina pulls us up on a parachute, as high as 100 metres above the sea. Up to four fly together, so we go up in two flights.</span></span>
+    <div class="together big">
+      <span class="t-body"><span class="t-kick">Fixed plan · no vote</span><span class="t-name">Parasailing</span><span class="t-text">A boat from the marina pulls us up on a parachute, as high as 100 metres above the sea. Up to four fly together, so we go up in two flights.</span></span>
       <span class="t-stub"><span class="pr">about €30 to €60</span><span>10 min in the air</span><span>1 hour on the boat</span><span>late morning</span></span>
-      <span class="stamp" aria-hidden="true">I'm in</span>
-    </button>
+    </div>
+    <div class="together big">
+      <span class="t-body"><span class="t-kick">Fixed plan · no vote</span><span class="t-name">Jet ski safari</span><span class="t-text">A guide leads us out of the marina and along the coast at up to 60 km/h. You can drive your own from 16. At 14 you ride behind someone who is 18 or older.</span></span>
+      <span class="t-stub"><span class="pr">from €60 for 20 min</span><span>swimmers only</span><span>no licence needed</span></span>
+    </div>
   </div>
-  <div class="head-row"><h3>Not for you?</h3><p class="rule">pick something else</p></div>
+  <div class="head-row"><h3>Afternoon at the marina</h3><p class="rule">as many as you like</p></div>
   <div class="tickets">
-    <button class="ticket" type="button" aria-pressed="false" data-group="alt24" data-value="Ride along on the boat">
-      <span class="t-body"><span class="t-name">Ride along</span><span class="t-text">Come out on the boat as a spectator and take the photos while the others fly.</span></span>
-      <span class="t-stub"><span class="pr">paid, price to ask</span><span>no flying</span></span>
+    <button class="ticket" type="button" aria-pressed="false" data-group="d24" data-value="Snorkel boat trip">
+      <span class="t-body"><span class="t-name">Snorkel boat trip</span><span class="t-text">A boat takes us 20 minutes up the coast to snorkel for 50 minutes over rays, octopus and, with luck, turtles.</span></span>
+      <span class="t-stub"><span class="pr">from €45</span><span>about 2 hours</span><span>swimmers</span></span>
       <span class="stamp" aria-hidden="true">Picked</span>
     </button>
-    <button class="ticket" type="button" aria-pressed="false" data-group="alt24" data-value="Marina morning">
-      <span class="t-body"><span class="t-name">Marina morning</span><span class="t-text">Coffee or ice cream at Puerto Colón, watching the boats go out.</span></span>
-      <span class="t-stub"><span class="pr">price of a coffee</span><span>feet on the ground</span></span>
+    <button class="ticket" type="button" aria-pressed="false" data-group="d24" data-value="Glass-bottom boat">
+      <span class="t-body"><span class="t-name">Glass-bottom boat</span><span class="t-text">A catamaran from the marina with windows below the waterline, so you watch the sea life without getting wet. Everyone can come.</span></span>
+      <span class="t-stub"><span class="pr">about €35</span><span>about 2 hours</span><span>no swimming</span></span>
       <span class="stamp" aria-hidden="true">Picked</span>
     </button>
-  </div>
-  <div class="head-row"><h3>After we land</h3><p class="rule">as many as you like</p></div>
-  <div class="tickets">
     <button class="ticket" type="button" aria-pressed="false" data-group="d24" data-value="Fañabé beach">
       <span class="t-body"><span class="t-name">Fañabé beach</span><span class="t-text">Calm water behind the breakwaters, lifeguards and sunbeds, right next to the marina.</span></span>
       <span class="t-stub"><span class="fr">free</span><span>all afternoon</span></span>
@@ -287,48 +288,31 @@ h3{font-size:clamp(25px,6.6vw,34px)}
       <span class="stamp" aria-hidden="true">Picked</span>
     </button>
   </div>
-  <div class="head-row"><h3>Christmas Eve dinner</h3><p class="rule">pick one</p></div>
+  <div class="head-row"><h3>Christmas Eve dinner</h3><p class="rule">all of us</p></div>
   <div class="tickets">
-    <button class="ticket" type="button" aria-pressed="false" data-group="d24eve" data-value="Restaurant by the sea">
-      <span class="t-body"><span class="t-name">Restaurant by the sea</span><span class="t-text">Dress up a little and eat out at a table we book in advance.</span></span>
-      <span class="t-stub"><span>needs a booking</span></span>
-      <span class="stamp" aria-hidden="true">Picked</span>
-    </button>
-    <button class="ticket" type="button" aria-pressed="false" data-group="d24eve" data-value="Takeaway and a film">
-      <span class="t-body"><span class="t-name">Takeaway and a film</span><span class="t-text">Food in boxes, everyone in one apartment, one film we agree on.</span></span>
-      <span class="t-stub"><span>you choose the film</span></span>
-      <span class="stamp" aria-hidden="true">Picked</span>
-    </button>
+    <div class="together big">
+      <span class="t-body"><span class="t-kick">Fixed plan · no vote</span><span class="t-name">Restaurant by the sea</span><span class="t-text">We dress up a little and eat out together, at a table we book in advance.</span></span>
+      <span class="t-stub"><span>the evening</span><span>table booked ahead</span></span>
+    </div>
   </div>
+  <p class="evening"><b>Lunch and dinner</b><span>Lunch: we find something wherever we are. Dinner is the restaurant above.</span></p>
+  <p class="evening"><b>Every evening</b><span>Board games and cards at the apartments, if there is time. No vote needed.</span></p>
 </section>
 
 <section class="day" id="dec-25">
-  <p class="eyebrow">Christmas Day · Siam Park</p>
+  <p class="eyebrow">Christmas Day · two groups</p>
   <h2>Fri 25 Dec</h2>
+  <p class="lead">We walk down the hill together in the morning and split into two groups for the day. Everyone meets again at the park gate at 17:00.</p>
   <div class="tickets">
-    <button class="ticket big" type="button" aria-pressed="false" data-group="in" data-value="Siam Park">
-      <span class="t-body"><span class="t-kick">Planned · tap if you are in</span><span class="t-name">Siam Park</span><span class="t-text">A whole day at the water park. It is about half an hour on foot down the hill from the apartments, or a few minutes by taxi. The water is heated to about 24 degrees, so it works in December. There is a sandy beach and a lazy river for a quieter day.</span></span>
+    <button class="ticket big" type="button" aria-pressed="false" data-group="siam" data-value="Joining">
+      <span class="t-body"><span class="t-kick">The two 14-year-olds go · 16 and 18 tap to join</span><span class="t-name">Siam Park</span><span class="t-text">A whole day at the water park, about half an hour on foot down the hill from the apartments. The water is heated to about 24 degrees, so it works in December. There is a sandy beach and a lazy river for a quieter day.</span></span>
       <span class="t-stub"><span class="pr">from €44</span><span>10:00 to 17:00</span><span>bring a towel</span></span>
       <span class="stamp" aria-hidden="true">I'm in</span>
     </button>
-  </div>
-  <div class="head-row"><h3>Not for you?</h3><p class="rule">pick something else</p></div>
-  <div class="tickets">
-    <button class="ticket" type="button" aria-pressed="false" data-group="alt25" data-value="Playa del Duque">
-      <span class="t-body"><span class="t-name">Playa del Duque</span><span class="t-text">The smart beach in Costa Adeje: calm, clear water, sunbeds and cafés right behind it.</span></span>
-      <span class="t-stub"><span class="fr">free</span><span>short taxi ride</span></span>
-      <span class="stamp" aria-hidden="true">Picked</span>
-    </button>
-    <button class="ticket" type="button" aria-pressed="false" data-group="alt25" data-value="Siam Mall">
-      <span class="t-body"><span class="t-name">Siam Mall</span><span class="t-text">The shopping centre beside the park, for a wander and lunch while the others slide.</span></span>
-      <span class="t-stub"><span class="fr">free to enter</span><span>next to the park</span></span>
-      <span class="stamp" aria-hidden="true">Picked</span>
-    </button>
-    <button class="ticket" type="button" aria-pressed="false" data-group="alt25" data-value="Pool day">
-      <span class="t-body"><span class="t-name">Pool day</span><span class="t-text">Stay at the apartments: pool, hot tub, table tennis and billiards.</span></span>
-      <span class="t-stub"><span class="fr">free</span><span>no travel</span></span>
-      <span class="stamp" aria-hidden="true">Picked</span>
-    </button>
+    <div class="together big">
+      <span class="t-body"><span class="t-kick">Everyone else · fixed plan</span><span class="t-name">Mall and beach</span><span class="t-text">While the park group is on the slides, the rest of us take Siam Mall, right next to the park, and then the beach at Fañabé.</span></span>
+      <span class="t-stub"><span class="fr">free to enter</span><span>next to the park</span><span>meet at 17:00</span></span>
+    </div>
   </div>
   <div class="head-row"><h3>After the park</h3><p class="rule">as many as you like</p></div>
   <div class="tickets">
@@ -342,30 +326,19 @@ h3{font-size:clamp(25px,6.6vw,34px)}
       <span class="t-stub"><span>needs a booking</span></span>
       <span class="stamp" aria-hidden="true">Picked</span>
     </button>
-    <button class="ticket" type="button" aria-pressed="false" data-group="d25eve" data-value="Back to the apartments">
-      <span class="t-body"><span class="t-name">Back to the apartments</span><span class="t-text">Tired from the slides. Food on the terrace and an early night.</span></span>
-      <span class="t-stub"><span class="fr">free</span></span>
-      <span class="stamp" aria-hidden="true">Picked</span>
-    </button>
   </div>
+  <p class="evening"><b>Lunch and dinner</b><span>Lunch: we find something wherever we are. Dinner is your pick above.</span></p>
+  <p class="evening"><b>Every evening</b><span>Board games and cards at the apartments, if there is time. No vote needed.</span></p>
 </section>
 
 <section class="day" id="dec-26">
   <p class="eyebrow">Above Costa Adeje</p>
   <h2>Sat 26 Dec</h2>
   <div class="tickets">
-    <button class="ticket big" type="button" aria-pressed="false" data-group="in" data-value="Paragliding">
-      <span class="t-body"><span class="t-kick">Planned · tap if you are in</span><span class="t-name">Tandem paragliding</span><span class="t-text">You run off a mountain 800 to 1,000 metres up with a pilot strapped in behind you, then glide down over Costa Adeje. All seven of us can fly.</span></span>
+    <button class="ticket big" type="button" aria-pressed="false" data-group="fly" data-value="I want to fly">
+      <span class="t-body"><span class="t-kick">Your choice · tap if you want to fly</span><span class="t-name">Tandem paragliding</span><span class="t-text">You run off a mountain 800 to 1,000 metres up with a pilot strapped in behind you, then glide down over Costa Adeje. Nobody has to fly. If you would rather keep your feet on the ground, you come along and watch the landings from the beach at La Caleta.</span></span>
       <span class="t-stub"><span class="pr">about €110 to €130</span><span>15 to 25 min flight</span><span>morning</span><span>needs good weather</span></span>
       <span class="stamp" aria-hidden="true">I'm in</span>
-    </button>
-  </div>
-  <div class="head-row"><h3>Not for you?</h3><p class="rule">pick something else</p></div>
-  <div class="tickets">
-    <button class="ticket" type="button" aria-pressed="false" data-group="alt26" data-value="Breakfast by the sea">
-      <span class="t-body"><span class="t-name">Breakfast by the sea</span><span class="t-text">The pilots meet us at a beach car park in La Caleta, so you can have a slow breakfast by the water and film the others coming down.</span></span>
-      <span class="t-stub"><span class="pr">price of a breakfast</span><span>feet on the ground</span></span>
-      <span class="stamp" aria-hidden="true">Picked</span>
     </button>
   </div>
   <div class="head-row"><h3>Afternoon</h3><p class="rule">as many as you like</p></div>
@@ -391,30 +364,18 @@ h3{font-size:clamp(25px,6.6vw,34px)}
       <span class="stamp" aria-hidden="true">Picked</span>
     </button>
   </div>
+  <p class="evening"><b>Lunch and dinner</b><span>We find something wherever we are.</span></p>
+  <p class="evening"><b>Every evening</b><span>Board games and cards at the apartments, if there is time. No vote needed.</span></p>
 </section>
 
 <section class="day" id="dec-27">
   <p class="eyebrow">Los Cristianos · Las Vistas beach</p>
   <h2>Sun 27 Dec</h2>
   <div class="tickets">
-    <button class="ticket big" type="button" aria-pressed="false" data-group="in" data-value="Sea trek">
-      <span class="t-body"><span class="t-kick">Planned · tap if you are in</span><span class="t-name">Walk on the seabed</span><span class="t-text">You wear a diving helmet that keeps your head dry and walk along the bottom of the sea with fish around you. No swimming needed.</span></span>
+    <div class="together big">
+      <span class="t-body"><span class="t-kick">Fixed plan · no vote</span><span class="t-name">Walk on the seabed</span><span class="t-text">You wear a diving helmet that keeps your head dry and walk along the bottom of the sea with fish around you. No swimming needed.</span></span>
       <span class="t-stub"><span class="pr">about €80</span><span>about 30 min under water</span><span>two groups</span><span>wetsuit included</span></span>
-      <span class="stamp" aria-hidden="true">I'm in</span>
-    </button>
-  </div>
-  <div class="head-row"><h3>Not for you?</h3><p class="rule">pick something else</p></div>
-  <div class="tickets">
-    <button class="ticket" type="button" aria-pressed="false" data-group="alt27" data-value="Stay on the sand">
-      <span class="t-body"><span class="t-name">Stay on the sand</span><span class="t-text">Las Vistas is long and calm. Swim, read and keep an eye on the bags.</span></span>
-      <span class="t-stub"><span class="fr">free</span></span>
-      <span class="stamp" aria-hidden="true">Picked</span>
-    </button>
-    <button class="ticket" type="button" aria-pressed="false" data-group="alt27" data-value="Harbour walk">
-      <span class="t-body"><span class="t-name">Harbour walk</span><span class="t-text">Walk the promenade to the harbour and choose where we all eat lunch.</span></span>
-      <span class="t-stub"><span class="fr">free</span><span>you pick the restaurant</span></span>
-      <span class="stamp" aria-hidden="true">Picked</span>
-    </button>
+    </div>
   </div>
   <div class="head-row"><h3>Afternoon</h3><p class="rule">as many as you like</p></div>
   <div class="tickets">
@@ -439,46 +400,29 @@ h3{font-size:clamp(25px,6.6vw,34px)}
       <span class="stamp" aria-hidden="true">Picked</span>
     </button>
   </div>
+  <p class="evening"><b>Lunch and dinner</b><span>We find something wherever we are.</span></p>
+  <p class="evening"><b>Every evening</b><span>Board games and cards at the apartments, if there is time. No vote needed.</span></p>
 </section>
 
 <section class="day" id="dec-28">
-  <p class="eyebrow">Puerto Colón · the fast day</p>
+  <p class="eyebrow">Free day · and the spare one</p>
   <h2>Mon 28 Dec</h2>
+  <p class="lead">Nothing is booked today. If wind or waves cancelled the marina day or the paragliding, we do it today instead. If not, the day is yours.</p>
+  <div class="head-row"><h3>Free day</h3><p class="rule">as many as you like</p></div>
   <div class="tickets">
-    <button class="ticket big" type="button" aria-pressed="false" data-group="in" data-value="Jet ski">
-      <span class="t-body"><span class="t-kick">Planned · tap if you are in</span><span class="t-name">Jet ski safari</span><span class="t-text">A guide leads us out of the marina and along the coast at up to 60 km/h. You can drive your own from 16. At 14 you ride behind someone who is 18 or older.</span></span>
-      <span class="t-stub"><span class="pr">from €60 for 20 min</span><span>swimmers only</span><span>no licence needed</span></span>
-      <span class="stamp" aria-hidden="true">I'm in</span>
-    </button>
-  </div>
-  <div class="head-row"><h3>Not for you?</h3><p class="rule">pick something else</p></div>
-  <div class="tickets">
-    <button class="ticket" type="button" aria-pressed="false" data-group="alt28" data-value="Whale and dolphin boat">
-      <span class="t-body"><span class="t-name">Whale and dolphin boat</span><span class="t-text">A boat trip from the same marina to look for whales and dolphins off the coast. Nobody has to get in the water.</span></span>
+    <button class="ticket" type="button" aria-pressed="false" data-group="d28" data-value="Whale and dolphin boat">
+      <span class="t-body"><span class="t-name">Whale and dolphin boat</span><span class="t-text">A boat trip from the marina to look for whales and dolphins off the coast. Nobody has to get in the water, so all seven of us can go.</span></span>
       <span class="t-stub"><span class="pr">about €35 to €55</span><span>about 2 hours</span><span>no swimming</span></span>
-      <span class="stamp" aria-hidden="true">Picked</span>
-    </button>
-    <button class="ticket" type="button" aria-pressed="false" data-group="alt28" data-value="Beach morning">
-      <span class="t-body"><span class="t-name">Beach morning</span><span class="t-text">Fañabé beach is next to the marina. Sunbed, swim, wave at the jet skis.</span></span>
-      <span class="t-stub"><span class="fr">free</span></span>
-      <span class="stamp" aria-hidden="true">Picked</span>
-    </button>
-  </div>
-  <div class="head-row"><h3>Afternoon</h3><p class="rule">as many as you like</p></div>
-  <div class="tickets">
-    <button class="ticket" type="button" aria-pressed="false" data-group="d28" data-value="Snorkel boat trip">
-      <span class="t-body"><span class="t-name">Snorkel boat trip</span><span class="t-text">A boat takes us 20 minutes up the coast to snorkel for 50 minutes over rays, octopus and, with luck, turtles.</span></span>
-      <span class="t-stub"><span class="pr">from €45</span><span>about 2 hours</span><span>swimmers</span></span>
-      <span class="stamp" aria-hidden="true">Picked</span>
-    </button>
-    <button class="ticket" type="button" aria-pressed="false" data-group="d28" data-value="Glass-bottom boat">
-      <span class="t-body"><span class="t-name">Glass-bottom boat</span><span class="t-text">A catamaran from the marina with windows below the waterline, so you watch the sea life without getting wet. Everyone can come.</span></span>
-      <span class="t-stub"><span class="pr">about €35</span><span>about 2 hours</span><span>no swimming</span></span>
       <span class="stamp" aria-hidden="true">Picked</span>
     </button>
     <button class="ticket" type="button" aria-pressed="false" data-group="d28" data-value="Kayaks">
       <span class="t-body"><span class="t-name">Kayaks</span><span class="t-text">Paddle out from El Camisón beach, where the water is calm.</span></span>
       <span class="t-stub"><span class="pr">about €20 an hour</span><span>rental on the beach</span></span>
+      <span class="stamp" aria-hidden="true">Picked</span>
+    </button>
+    <button class="ticket" type="button" aria-pressed="false" data-group="d28" data-value="Lazy beach day">
+      <span class="t-body"><span class="t-name">Lazy beach day</span><span class="t-text">Pick one beach and stay there: Fañabé for the easy one, El Duque for the smart one.</span></span>
+      <span class="t-stub"><span class="fr">free</span></span>
       <span class="stamp" aria-hidden="true">Picked</span>
     </button>
     <button class="ticket" type="button" aria-pressed="false" data-group="d28" data-value="Pool and nothing">
@@ -487,55 +431,33 @@ h3{font-size:clamp(25px,6.6vw,34px)}
       <span class="stamp" aria-hidden="true">Picked</span>
     </button>
   </div>
+  <p class="evening"><b>Lunch and dinner</b><span>We find something wherever we are.</span></p>
+  <p class="evening"><b>Every evening</b><span>Board games and cards at the apartments, if there is time. No vote needed.</span></p>
 </section>
 
 <section class="day" id="dec-29">
-  <p class="eyebrow">Hire-car day · Teide and the north</p>
+  <p class="eyebrow">Hire-car day · Teide and the capital</p>
   <h2>Tue 29 Dec</h2>
-  <p class="lead">This is the one day we hire a car or van, so it is the day for everything far away: the volcano first, then the north or the capital on the way home.</p>
+  <p class="lead">This is the one day we hire a car or van, and all seven of us travel together: up the volcano in the morning, then Santa Cruz, the island's capital, on the way home. No votes today. Times are rough until the cable car is booked.</p>
+  <ol class="pass">
+    <li><time>08:30</time><span><b>Leave in the hire car</b><small>About an hour and a quarter up to the cable car.</small></span></li>
+    <li><time>10:00</time><span><b>Cable car up the volcano</b></span></li>
+    <li><time>12:30</time><span><b>Down the forest road</b><small>About an hour and a half down the far side of the volcano.</small></span></li>
+    <li><time>14:30</time><span><b>Santa Cruz, the capital</b><small>Late lunch, then about two hours in the city.</small></span></li>
+    <li><time>17:30</time><span><b>Motorway home</b><small>About an hour.</small></span></li>
+  </ol>
   <div class="tickets">
-    <button class="ticket big" type="button" aria-pressed="false" data-group="in" data-value="Teide cable car">
-      <span class="t-body"><span class="t-kick">Planned · tap if you are in</span><span class="t-name">Up the volcano</span><span class="t-text">We drive up into Teide National Park and take the cable car from 2,356 to 3,555 metres in eight minutes. It is cold at the top and there can be snow.</span></span>
-      <span class="t-stub"><span class="pr">from €42</span><span>most of the day</span><span>bring a warm jacket</span><span>wind can close it</span></span>
-      <span class="stamp" aria-hidden="true">I'm in</span>
-    </button>
+    <div class="together big">
+      <span class="t-body"><span class="t-kick">All seven of us · no vote</span><span class="t-name">Up the volcano</span><span class="t-text">We drive up into Teide National Park and take the cable car from 2,356 to 3,555 metres in eight minutes. It is cold at the top and there can be snow.</span></span>
+      <span class="t-stub"><span class="pr">from €42</span><span>the morning</span><span>bring a warm jacket</span><span>wind can close it</span></span>
+    </div>
+    <div class="together big">
+      <span class="t-body"><span class="t-kick">All seven of us · no vote</span><span class="t-name">The capital</span><span class="t-text">Santa Cruz is the biggest city on the island. On the seafront stands the Auditorio, a white concert hall shaped like a breaking wave, and a walk along the water leads to the car-free shopping street and a big square with a shallow lake.</span></span>
+      <span class="t-stub"><span class="fr">free to walk around</span><span>the afternoon</span><span>about 2 hours</span></span>
+    </div>
   </div>
-  <div class="head-row"><h3>Not for you?</h3><p class="rule">pick something else</p></div>
-  <div class="tickets">
-    <button class="ticket" type="button" aria-pressed="false" data-group="alt29" data-value="Stay by the sea">
-      <span class="t-body"><span class="t-name">Stay by the sea</span><span class="t-text">Skip the long drive and spend the day at the apartments and the beach: pool, table tennis and billiards.</span></span>
-      <span class="t-stub"><span class="fr">free</span><span>on foot</span></span>
-      <span class="stamp" aria-hidden="true">Picked</span>
-    </button>
-  </div>
-  <div class="head-row"><h3>After the cable car</h3><p class="rule">as many as you like</p></div>
-  <div class="tickets">
-    <button class="ticket" type="button" aria-pressed="false" data-group="d29" data-value="Rock towers walk">
-      <span class="t-body"><span class="t-name">Rock towers walk</span><span class="t-text">Stay longer in the park and walk among the lava towers at Roques de García.</span></span>
-      <span class="t-stub"><span class="fr">free</span><span>inside the park</span></span>
-      <span class="stamp" aria-hidden="true">Picked</span>
-    </button>
-    <button class="ticket" type="button" aria-pressed="false" data-group="d29" data-value="La Orotava and Puerto de la Cruz">
-      <span class="t-body"><span class="t-name">Two towns in the north</span><span class="t-text">Down the other side of the volcano: La Orotava, an old town on a steep hill, then the seafront at Puerto de la Cruz.</span></span>
-      <span class="t-stub"><span class="fr">free to walk around</span><span>long drive home</span></span>
-      <span class="stamp" aria-hidden="true">Picked</span>
-    </button>
-    <button class="ticket" type="button" aria-pressed="false" data-group="d29" data-value="Santa Cruz and La Laguna">
-      <span class="t-body"><span class="t-name">The capital</span><span class="t-text">Down the forest road on the far side of the volcano to La Laguna, the old town with painted houses, then Santa Cruz, the island's capital. Motorway home in about an hour.</span></span>
-      <span class="t-stub"><span class="fr">free to walk around</span><span>longest day</span></span>
-      <span class="stamp" aria-hidden="true">Picked</span>
-    </button>
-    <button class="ticket" type="button" aria-pressed="false" data-group="d29" data-value="Dragon tree in Icod">
-      <span class="t-body"><span class="t-name">Dragon tree</span><span class="t-text">In Icod de los Vinos stands the oldest tree in the Canary Islands, more than 16 metres tall.</span></span>
-      <span class="t-stub"><span class="pr">about €5</span><span>north-west coast</span></span>
-      <span class="stamp" aria-hidden="true">Picked</span>
-    </button>
-    <button class="ticket" type="button" aria-pressed="false" data-group="d29" data-value="Straight back south">
-      <span class="t-body"><span class="t-name">Straight back south</span><span class="t-text">Skip the towns and be back at the apartments for the pool before dinner.</span></span>
-      <span class="t-stub"><span class="fr">free</span><span>shortest day</span></span>
-      <span class="stamp" aria-hidden="true">Picked</span>
-    </button>
-  </div>
+  <p class="evening"><b>Lunch and dinner</b><span>We find something wherever we are.</span></p>
+  <p class="evening"><b>Every evening</b><span>Board games and cards at the apartments, if there is time. No vote needed.</span></p>
 </section>
 
 <section class="day" id="dec-30">
@@ -550,7 +472,7 @@ h3{font-size:clamp(25px,6.6vw,34px)}
   <div class="head-row"><h3>Last morning</h3><p class="rule">as many as you like</p></div>
   <div class="tickets">
     <button class="ticket" type="button" aria-pressed="false" data-group="d30" data-value="One last swim">
-      <span class="t-body"><span class="t-name">One last swim</span><span class="t-text">Fañabé one more time, with dry clothes packed for the plane.</span></span>
+      <span class="t-body"><span class="t-name">One last swim</span><span class="t-text">One more swim, at Fañabé beach or in the pool at the apartments, with dry clothes packed for the plane.</span></span>
       <span class="t-stub"><span class="fr">free</span></span>
       <span class="stamp" aria-hidden="true">Picked</span>
     </button>
@@ -570,6 +492,7 @@ h3{font-size:clamp(25px,6.6vw,34px)}
       <span class="stamp" aria-hidden="true">Picked</span>
     </button>
   </div>
+  <p class="evening"><b>Lunch and dinner</b><span>Lunch: we find something wherever we are. Dinner is at the airport.</span></p>
 </section>
 </main>
 
@@ -672,28 +595,20 @@ No picks yet. Tap a few tickets first.</pre>
 (function () {
   var KEY = 'ams-pit-stop-picks-v1';
   var ORDER = [
-    ['in', "I'm in for"],
     ['main', '23 Dec Amsterdam'],
     ['brunch', '23 Dec Amsterdam brunch'],
-    ['food', '23 Dec Amsterdam snacks'],
     ['d23', '23 Dec first evening'],
-    ['alt24', '24 Dec instead of parasailing'],
-    ['d24', '24 Dec after parasailing'],
-    ['d24eve', '24 Dec dinner'],
-    ['alt25', '25 Dec instead of Siam Park'],
+    ['d24', '24 Dec afternoon at the marina'],
+    ['siam', '25 Dec Siam Park'],
     ['d25eve', '25 Dec evening'],
-    ['alt26', '26 Dec instead of paragliding'],
+    ['fly', '26 Dec paragliding'],
     ['d26', '26 Dec afternoon'],
-    ['alt27', '27 Dec instead of the sea trek'],
     ['d27', '27 Dec afternoon'],
-    ['alt28', '28 Dec instead of jet skis'],
-    ['d28', '28 Dec afternoon'],
-    ['alt29', '29 Dec instead of the volcano'],
-    ['d29', '29 Dec after the cable car'],
+    ['d28', '28 Dec free day'],
     ['d30', '30 Dec last morning'],
     ['night', '31 Dec airport night']
   ];
-  var MAX = { main: 2, brunch: 1, d24eve: 1 };
+  var MAX = { main: 2, brunch: 1 };
   var state = { name: '', idea: '' };
   ORDER.forEach(function (g) { state[g[0]] = []; });
   var $ = function (id) { return document.getElementById(id); };
